@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Share Your Experience</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --yellow:#FFC107;
+ --yellow2:#FFE082;
+ --bg:#FFFBEA;
+ --text:#3B2F1E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Poppins,sans-serif;
+background:linear-gradient(180deg,#FFFDF5,#FFF6D5);
+display:flex;justify-content:center;padding:25px;color:var(--text);
+}
+.container{width:100%;max-width:420px}
+.hero{
+text-align:center;margin-bottom:20px;
+}
+.heart{
+width:70px;height:70px;border-radius:50%;
+background:white;
+display:flex;align-items:center;justify-content:center;
+margin:auto;
+box-shadow:0 8px 25px rgba(0,0,0,.08);
+font-size:32px;color:#F5B400;
+}
+h1{font-size:42px;line-height:1.1;margin-top:18px}
+h1 span{color:#F5B400}
+p.sub{margin-top:10px;color:#7A6B54}
+.steps{display:flex;justify-content:space-between;align-items:center;margin:25px 0}
+.steps div{
+width:36px;height:36px;border-radius:50%;background:#F5B400;color:#fff;
+display:flex;align-items:center;justify-content:center;font-weight:700
+}
+.line{height:3px;background:#F3D88C;flex:1;margin:0 6px}
+.card{
+background:#fff;border-radius:24px;padding:25px;
+box-shadow:0 15px 40px rgba(0,0,0,.08);
+}
+.stars{text-align:center;font-size:30px;color:#FFC107}
+#review{
+margin:20px 0;
+font-size:20px;
+line-height:1.6;
+text-align:center;
+min-height:110px;
+}
+.location{
+background:#FFF5D0;
+padding:12px;
+border-radius:999px;
+text-align:center;
+font-weight:600;
+}
+.footer{
+display:flex;justify-content:space-between;align-items:center;
+margin-top:20px;
+}
+button.icon{
+border:none;background:#FFF5D0;border-radius:50%;
+width:48px;height:48px;font-size:20px;cursor:pointer;
+}
+.mainbtn{
+margin-top:25px;width:100%;padding:18px;
+border:none;border-radius:18px;
+background:#F5B400;color:#3B2F1E;
+font-size:20px;font-weight:700;
+cursor:pointer;
+}
+.small{text-align:center;margin-top:14px;color:#8E7B5A;font-size:13px}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="hero">
+<div class="heart">💛</div>
+<h1>Share Your <span>Experience</span></h1>
+<p class="sub">Your feedback helps us serve everyone better 😊</p>
+</div>
+
+<div class="steps">
+<div>1</div><div class="line"></div><div>2</div><div class="line"></div><div>✓</div>
+</div>
+
+<div class="card">
+<div class="stars">★★★★★</div>
+<div id="review"></div>
+
+<div class="location">📍 Centre: Palhari, Barabanki</div>
+
+<div class="footer">
+<div></div>
+<button class="icon" onclick="nextReview()">🔄</button>
+</div>
+</div>
+
+<button class="mainbtn" onclick="copyReview()">📋 Copy & Continue</button>
+<div class="small">Tap the button, paste it into Google and submit.</div>
+</div>
+
+<script>
+const GOOGLE_LINK="https://labs.lalpathlabs.com/dr-lal-pathlabs-patient-service-centre-diagnostic-centre-palwi-chouraha-barabanki-507128/scan-for-actions?utm_source=branch_locator&utm_medium=qr_scan";
+const reviews=[
+"Very good experience. The staff was polite and helpful.",
+"Clean and well-maintained centre. Highly satisfied.",
+"The team was friendly and made the visit comfortable.",
+"Professional staff and a pleasant atmosphere.",
+"Everything was smooth and well managed.",
+"The centre is neat and the service was excellent.",
+"Good service with courteous staff.",
+"A very pleasant experience. Thank you to the team.",
+"Helpful staff and a clean place. Recommended.",
+"The whole process was easy and hassle-free.",
+"Nice environment and cooperative staff.",
+"Happy with the service. Will visit again."
+];
+let current="";
+function nextReview(){
+current=reviews[Math.floor(Math.random()*reviews.length)];
+document.getElementById("review").textContent=current;
+}
+nextReview();
+function copyReview(){
+navigator.clipboard.writeText(current).then(()=>{
+
+window.location.replace(GOOGLE_LINK);
+});
+}
+</script>
+</body>
+</html>
